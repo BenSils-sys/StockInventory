@@ -1,0 +1,55 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StockInventory Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>StockInventory</h1>
+        <p>Inventory and Stock Management System</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'productList' %}">Products</a>
+        <a href="{% url 'transactionHistory' %}">Transactions</a>
+    </nav>
+
+    <div class="container">
+
+        <h2>Inventory Dashboard</h2>
+        <p>Welcome to StockInventory!</p>
+
+        <div class="summary">
+
+            <div class="card">
+                <h3>Total Products</h3>
+                <h2>{{ TotalProducts }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Stock</h3>
+                <h2>{{ TotalStock }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Low Stock Products</h3>
+                <h2>{{ LowStock }}</h2>
+            </div>
+
+        </div>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    </div>
+
+</body>
+</html>

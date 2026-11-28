@@ -1,0 +1,67 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StockInventory - Products</title>
+    <link rel = "stylesheet" href = "{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>StockInventory</h1>
+        <p>Inventory and Stock Management System</p>
+    </header>
+
+    <nav>
+        <a href = "{% url 'dashboard' %}">Dashboard</a>
+        <a href = "{% url 'productList' %}">Products</a>
+        <a href = "{% url 'transactionHistory' %}">Transactions</a>
+    </nav>
+
+    <div class="container">
+
+        <h2>Product List</h2>
+
+        <a class = "btn" href = "{% url 'addProduct' %}">+ Add New Product</a>
+
+        <table>
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Minimum Stock</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for product in products %}
+            <tr>
+                <td>{{ product.productName }}</td>
+                <td>{{ product.category.categoryName }}</td>
+                <td>{{ product.price }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ product.minimumStock }}</td>
+                <td>
+                    <a class = "action-link" href = "{% url 'editProduct' product.id %}">Edit</a>
+                    |
+                    <a class = "action-link" href = "{% url 'deleteProduct' product.id %}">Delete</a>
+                    |
+                    <a class ="action-link" href ="{% url 'stockIn' product.id %}">Stock-in</a>
+                    |
+                    <a class ="action-link" href = "{% url 'stockOut' product.id %}">Stock-out</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan = "6">No products available.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

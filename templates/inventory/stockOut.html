@@ -1,0 +1,49 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StockInventory - Stock Out</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>StockInventory</h1>
+        <p>Inventory and Stock Management System</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'productList' %}">Products</a>
+        <a href="{% url 'transactionHistory' %}">Transactions</a>
+    </nav>
+
+    <div class="container">
+
+    <h1>StockInventory</h1>
+    <h2>Stock-out</h2>
+
+    <p>Product: {{ product.productName }}</p>
+    <p>Current Quantity: {{ product.quantity }}</p>
+
+    {% if error %}
+        <p style = "color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Quantity to Remove:</label>
+        <input type = "number" name = "quantity" min = "1" required>
+
+        <br><br>
+        <button type = "submit">Remove Stock</button>
+    </form>
+
+    <br>
+    <a href = "{% url 'productList' %}">Back to Product List</a>
+
+    </div>
+</body>
+</html>
