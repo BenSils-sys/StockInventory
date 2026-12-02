@@ -33,6 +33,7 @@
                 <th>Price</th>
                 <th>Quantity</th>
                 <th>Minimum Stock</th>
+                <th>Stock Status</th>
                 <th>Actions</th>
             </tr>
 
@@ -43,6 +44,15 @@
                 <td>{{ product.price }}</td>
                 <td>{{ product.quantity }}</td>
                 <td>{{ product.minimumStock }}</td>
+                <td>
+                    {% if product.quantity <= product.minimumStock %}
+                        <span class="low-stock">LOW STOCK</span>
+                    {% else %}
+                        <span class="in-stock">IN STOCK</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a class = "action-link" href = "{% url 'editProduct' product.id %}">Edit</a>
                 <td>
                     <a class = "action-link" href = "{% url 'editProduct' product.id %}">Edit</a>
                     |
@@ -55,7 +65,7 @@
             </tr>
             {% empty %}
             <tr>
-                <td colspan = "6">No products available.</td>
+                <td colspan = "7">No products available.</td>
             </tr>
             {% endfor %}
 

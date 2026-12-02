@@ -159,3 +159,14 @@ td {
 td:last-child {
     white-space: nowrap;
 }
+
+
+.low-stock {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.in-stock {
+    color: #16a34a;
+    font-weight: bold;
+}

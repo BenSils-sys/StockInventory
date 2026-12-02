@@ -1,0 +1,54 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Low Stock Products</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>StockInventory</h1>
+        <p>Inventory and Stock Management System</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'productList' %}">Products</a>
+        <a href="{% url 'transactionHistory' %}">Transactions</a>
+    </nav>
+
+    <div class="container">
+
+        <h2>Low Stock Products</h2>
+        <p>Products that have reached or fallen below their minimum stock level.</p>
+
+        <table>
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Minimum Stock</th>
+            </tr>
+
+            {% for product in products %}
+            <tr>
+                <td>{{ product.productName }}</td>
+                <td>{{ product.category.categoryName }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ product.minimumStock }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No low stock products found.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

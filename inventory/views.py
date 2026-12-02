@@ -39,6 +39,17 @@ def dashbooard(request):
 
     return render(request, "inventory/dashboard.html", context)
 
+
+@login_required
+def lowStockProducts(request):
+    products = Product.objects.filter(
+        quantity__lte=models.F("minimumStock")
+    ).order_by("productName")
+
+    return render(request, "inventory/lowStockProducts.html", {
+        "products": products
+    })
+
 @login_required
 def productList(request):
     products = Product.objects.all()
