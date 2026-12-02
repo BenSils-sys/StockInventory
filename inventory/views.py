@@ -13,6 +13,7 @@ from .serializers import (CategorySerializer, ProductSerializer, StockTransactio
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework import status
+from django.db.models import ProtectedError
 
 class StockInventoryLoginView(LoginView):
     template_name = "inventory/login.html"
@@ -116,13 +117,18 @@ def editProduct(request, productId):
 @login_required
 def deleteProduct(request, productId):
     product = Product.objects.get(id = productId)
+    error = ""
 
     if request.method == "POST":
-        product.delete()
-        return redirect("productList")
+        try:
+            product.delete()
+            return redirect("productList")
+        except ProtectedError:
+            error = "This product has existing transaction records and cannot be deleted."
 
     context = {
-        "product": product
+        "product": product,
+        "error": error
     }
 
     return render(request, "inventory/deleteProduct.html", context)
